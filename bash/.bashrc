@@ -54,7 +54,7 @@ function awsMongoCreds() {
 }
 
 function awsMongoDomain() {
-  cat "/home/chris/Cisco/ironbank/terraform/secrets/$1/ironbank_secrets_mapping.json" | jq -r '.REPLACE_MONGO_DOMAIN'
+  cat "/home/chris/Cisco/ironbank/terraform/secrets/$1/ironbank_secrets_mapping.json" | jq -r '.REPLACE_MONGO_DOMAIN' | sed 's/-pl-[0-9]//'
 }
 
 function awsMongo() {
@@ -89,6 +89,8 @@ alias cdic='cdc ironbank/counter'
 alias cdicu='cdc ironbank/collection-utils'
 alias cdil='cdc ironbank/libraries'
 alias cdim='cdc ironbank/migrator'
+alias cdimx='cdc ironbank/metrics'
+alias cdiq='cdc forge/iq'
 alias cdis='cdc ironbank/ironbank'
 alias cdpc='cdc patent_cohort/SWETeamSix'
 alias cdqa='cdc quicker/quicker-apis'
@@ -114,6 +116,7 @@ alias gch='git checkout'
 alias gcm='gc -m'
 alias gd='git diff -w'
 alias gdc='gd --cached'
+alias gedit='gnome-text-editor'
 alias gf='git fetch; git status'
 alias gl='git log -w'
 alias glg='gl --stat'
@@ -132,14 +135,16 @@ alias xlock='gtklock -d'
 alias xsleep='xlock; sleep 2; systemctl suspend'
 
 # atlas clusters:
-alias taco_mongo="awsMongo ib-use1-taco-prd"
-alias dev_mongo="awsMongo cluster01_usw2_cx-nprd-dev"
-alias perf_us_mongo="awsMongo cluster01_usw2_cx-nprd-performance"
-alias perf_eu_mongo="awsMongo cluster01_euc1_cx-nprd-performance"
-alias perf_aus_mongo="awsMongo cluster01_aps2_cx-nprd-performance"
 alias prod_us_mongo="awsMongo cluster01_usw2_cx-prd-cxc"
 alias prod_eu_mongo="awsMongo cluster01_euc1_cx-prd-cxc"
 alias prod_aus_mongo="awsMongo cluster01_aps2_cx-prd-cxc"
+alias perf_us_mongo="awsMongo cluster01_usw2_cx-nprd-performance"
+alias perf_eu_mongo="awsMongo cluster01_euc1_cx-nprd-performance"
+alias perf_aus_mongo="awsMongo cluster01_aps2_cx-nprd-performance"
+alias dev_mongo="awsMongo cluster01_usw2_cx-nprd-dev"
+alias saga_mongo="awsMongo ib-saga-prod-use1"
+alias saga_stg_mongo="awsMongo ib-saga-stg-use1"
+alias taco_mongo="awsMongo ib-use1-taco-prd"
 
 # reduce mouse accel for sc2:
 # alias get_pointer_id="xinput list | grep -Po 'Logitech M325\s+id=\d+.+pointer' | grep -Po '(?<==)\d+'"
@@ -220,11 +225,6 @@ if [[ -d "$HOME/.krew/bin" ]]; then
   export PATH="$HOME/.krew/bin:$PATH"
 fi
 
-# opencode
-if [[ -d "$HOME/.opencode/bin" ]]; then
-  export PATH="$HOME/.opencode/bin:$PATH"
-fi
-
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - bash)"
@@ -236,3 +236,5 @@ export NVM_DIR="$HOME/.nvm"
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+eval "$(/home/chris/.local/bin/mise activate bash)"

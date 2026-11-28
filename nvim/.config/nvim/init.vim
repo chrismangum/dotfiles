@@ -38,5 +38,5 @@ colorscheme smyck
 autocmd VimResume,BufEnter * checktime
 
 let g:ctrlp_custom_ignore = {
-  \ 'dir':  'node_modules\|\.git\|dist\|coverage\|build\|target',
+  \ 'dir':  'node_modules\|\.git\|dist\|coverage\|build\|target\|sdk',
   \ }
